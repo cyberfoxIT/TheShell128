@@ -31,6 +31,7 @@ I WILL NOT BE RESPONSIBLE FOR ANY DAMAGE CAUSED BY THIS PROGRAM.
  - Can go back to the shell once gone to basic;
  - Can use any bank of the REU;
  - Can use a (provided) ROM to make it available on cold boot without any disk with a U2 cart
+ - Can use redirections and pipes
 
 ## What "TheShell128" can't do.
 Everything not listed in this document! :)
@@ -201,7 +202,50 @@ Once you're happy with your customization, you can save the entire charset into 
  
 This command will replace you current charsets with the content of the font file.<br>
 If you name your customized font as "VDC.FONT", it will be loaded by the loader or the ROM boot (only 8x8 fonts), doing so it will be available even after a warm boot.<br>
- 
+
+## Redirections and Pipes
+
+TheShell supports **input redirection**, **output redirection**, and **pipes** between commands.
+
+- `>` redirects a command's standard output to a file.
+- `<` redirects a command's standard input from a file.
+- `|` sends the standard output of one command directly to the standard input of another command.
+
+### How it works
+
+TheShell implements redirection by intercepting the Commodore KERNAL input/output vectors:
+
+- **CHROUT** (output): intercepts the vector at `$0326-$0327`.
+- **CHRIN / BASIN** (input): intercepts the vector at `$0324-$0325` (IBASIN).
+
+This allows programs using the standard KERNAL input/output routines to work with redirections without requiring modifications to their source code.
+
+BASIC programs using standard commands such as `INPUT` and `PRINT` are also supported.
+
+### Examples
+
+```text
+dir > dir.out
+```
+Runs `dir` and saves its output to `dir.out`.
+
+```text
+more < dir.out
+```
+Runs `more`, reading its input from `dir.out`.
+
+```text
+date < dt.in
+```
+Runs `date` using the contents of `dt.in` as input.
+
+```text
+dir | more
+```
+Sends the output of `dir` directly to `more`, allowing the directory listing to be viewed page by page.
+
+Redirections and pipes can be used with compatible commands and user-written applications.
+
 ## INTERNAL COMMANDS
 ### ALIAS
 Syntax: ALIAS ALIAS=COMMAND
