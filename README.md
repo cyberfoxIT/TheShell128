@@ -208,6 +208,7 @@ If you name your customized font as "VDC.FONT", it will be loaded by the loader 
 TheShell supports **input redirection**, **output redirection**, and **pipes** between commands.
 
 - `>` redirects a command's standard output to a file.
+- `>>` redirects a command's standard output to a file in append.
 - `<` redirects a command's standard input from a file.
 - `|` sends the standard output of one command directly to the standard input of another command.
 
