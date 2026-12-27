@@ -351,12 +351,12 @@ the flag /64 for go directly to 64 mode.
 This command will exit TheShell and reboot the computer, if /Y is specified, no confirmation will be asked.
 
 ### IF
-Syntax: IF %VARNAME% ==|<>|<|>|NOT EXISTS|EXISTS COMMAND
+Syntax: IF [NOT] %VARNAME% ==|EXISTS COMMAND
 
 This command will execute the command if the condition is true.<br>
 No spaces before and after the operator is needed.
 
-	IF %RC%==00 ECHO OK
+	IF %RC% == 00 ECHO OK
 
 ### HISTORY
 Syntax: HISTORY
