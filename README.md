@@ -212,7 +212,8 @@ TheShell supports **input redirection**, **output redirection**, and **pipes** b
 - `<` redirects a command's standard input from a file.
 - `|` sends the standard output of one command directly to the standard input of another command.
 
-![Redirect from basic](images/Redirect%20from%20basic.jpg)
+![Redirect from basic](images/Redirect%20from%20basic1.jpg)
+![Redirect from basic](images/Redirect%20from%20basic2.jpg)
 
 ### How it works
 
