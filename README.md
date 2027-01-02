@@ -2,7 +2,7 @@
 
 An MS-DOS like command line interface for the Commodore 128 equipped with at least a Commodore drive and a REU of 256K.
 
-![Startup](Startup.jpg)
+![Startup](images/Startup.jpg)
 
 USE THIS PROGRAM AT YOUR OWN RISK!
 
@@ -211,6 +211,8 @@ TheShell supports **input redirection**, **output redirection**, and **pipes** b
 - `>>` redirects a command's standard output to a file in append.
 - `<` redirects a command's standard input from a file.
 - `|` sends the standard output of one command directly to the standard input of another command.
+
+![Redirect from basic](images/Redirect%20from%20basic.jpg)
 
 ### How it works
 
