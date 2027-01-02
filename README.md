@@ -1,6 +1,6 @@
 # TheShell128
 
-An MS-DOS like command line interface for the Commodore 128 equipped with at least a Commodore drive and a REU of 256K.
+An MS-DOS like command line interface for the Commodore 128 equipped with at least a Commodore drive and a REU of 512K.
 
 ![Startup](images/Startup.jpg)
 
